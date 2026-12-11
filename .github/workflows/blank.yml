@@ -1,7 +1,5 @@
-
-          
-एरर में 'Unexpected value push:' बताया गया है। इसका मतलब है कि लाइन की शुरुआत में खाली जगह (indentation) में थोड़ी गड़बड़ है।
-पूरे कोड को हटाकर, इस सही कोड को पेस्ट करें:
+मैं यह कोड बिल्कुल साफ और सही इंडेंटेशन के साथ तैयार कर रही हूँ। इससे पहले, स्क्रीन पर दिख रहे 'Dismiss' बटन पर टैप करके उस पॉप-अप को हटा दें।
+यहाँ साफ
 name: Build Android APK
 on:
 push:
@@ -14,7 +12,8 @@ steps:
 - uses: actions/checkout@v4
 - name: Unzip Project
 run: unzip -q jiya-android-project.zip -d project
-- uses: actions/setup-java@v4
+- name: Set up JDK
+uses: actions/setup-java@v4
 with:
 java-version: '17'
 distribution: 'temurin'
@@ -28,3 +27,4 @@ uses: actions/upload-artifact@v4
 with:
 name: Jiya-APK
 path: project/app/build/outputs/apk/debug/app-debug.apk
+
