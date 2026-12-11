@@ -1,30 +1,39 @@
 
-हाँ, अब आप यह साफ़ कोड यहाँ पेस्ट कर दें:
+आपने अभी भी कन्वर्सेशन के निर्देश पेस्ट कर दिए हैं।
+कृपया फ़ाइल का पूरा टेक्स्ट हटाकर, सिर्फ़ यह सही कोड पेस्ट करें:
 name: Build Android APK
+
 on:
-push:
-branches: ["main"]
-workflow_dispatch:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
 jobs:
-build:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v4
-- name: Unzip Project
-run: unzip -q jiya-android-project.zip -d project
-- name: Set up JDK
-uses: actions/setup-java@v4
-with:
-java-version: '17'
-distribution: 'temurin'
-- name: Make gradlew executable
-run: chmod +x project/gradlew
-- name: Build with Gradle
-working-directory: project
-run: ./gradlew assembleDebug
-- name: Upload APK
-uses: actions/upload-artifact@v4
-with:
-name: Jiya-APK
-path: project/app/build/outputs/apk/debug/app-debug.apk
-इसके बाद हरे 'Commit changes' बटन पर टैप कर दें।
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip Project
+        run: unzip -q jiya-android-project.zip -d project
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Make gradlew executable
+        run: chmod +x project/gradlew
+
+      - name: Build with Gradle
+        working-directory: project
+        run: ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jiya-APK
+          path: project/app/build/outputs/apk/debug/app-debug.apk
+
+इसे पेस्ट करके 'Commit changes' पर टैप करें।
