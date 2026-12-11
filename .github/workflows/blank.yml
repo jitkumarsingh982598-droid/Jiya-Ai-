@@ -1,33 +1,30 @@
+
+          
+एरर में 'Unexpected value push:' बताया गया है। इसका मतलब है कि लाइन की शुरुआत में खाली जगह (indentation) में थोड़ी गड़बड़ है।
+पूरे कोड को हटाकर, इस सही कोड को पेस्ट करें:
 name: Build Android APK
 on:
-  push::
-    branches: ["main"]
-  workflow_dispatch:
-
+push:
+branches: ["main"]
+workflow_dispatch:
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Unzip Project
-        run: unzip -q jiya-android-project.zip -d project
-
-      - name: Set up JDK
-        uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-
-      - name: Make gradlew executable
-        run: chmod +x project/gradlew
-
-      - name: Build with Gradle
-        working-directory: project
-        run: ./gradlew assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Jiya-APK
-          path: project/app/build/outputs/apk/debug/app-debug.apk
-          
+build:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v4
+- name: Unzip Project
+run: unzip -q jiya-android-project.zip -d project
+- uses: actions/setup-java@v4
+with:
+java-version: '17'
+distribution: 'temurin'
+- name: Make gradlew executable
+run: chmod +x project/gradlew
+- name: Build with Gradle
+working-directory: project
+run: ./gradlew assembleDebug
+- name: Upload APK
+uses: actions/upload-artifact@v4
+with:
+name: Jiya-APK
+path: project/app/build/outputs/apk/debug/app-debug.apk
