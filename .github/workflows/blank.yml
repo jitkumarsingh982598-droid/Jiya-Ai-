@@ -1,6 +1,3 @@
-
-आपने अभी भी कन्वर्सेशन के निर्देश पेस्ट कर दिए हैं।
-कृपया फ़ाइल का पूरा टेक्स्ट हटाकर, सिर्फ़ यह सही कोड पेस्ट करें:
 name: Build Android APK
 
 on:
@@ -35,5 +32,4 @@ jobs:
         with:
           name: Jiya-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
-
-इसे पेस्ट करके 'Commit changes' पर टैप करें।
+          
