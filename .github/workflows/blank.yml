@@ -21,10 +21,10 @@ jobs:
           distribution: 'temurin'
 
       - name: Make gradlew executable
-        run: chmod +x project/gradlew
+        run: chmod +x gradlew
 
       - name: Build with Gradle
-        working-directory: project
+        
         run: ./gradlew assembleDebug
 
       - name: Upload APK
